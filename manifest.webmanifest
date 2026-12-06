@@ -1,0 +1,15 @@
+{
+  "name": "LWH Load Photos",
+  "short_name": "Load Photos",
+  "description": "Dock photos of inbound and outbound loads at Logistics Warehouse",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F3F3",
+  "theme_color": "#0D2E4A",
+  "icons": [
+    { "src": "assets/icons/lp-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/lp-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/lp-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Load Photos · Logistics Warehouse</title>
+  <meta name="description" content="Search and download dock photos of inbound and outbound loads at Logistics Warehouse, Fort Smith, AR.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0D2E4A">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/icons/lp-favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/lp-apple-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Load Photos">
+  <link rel="stylesheet" href="assets/css/theme.css?v=1.0.0">
+  <link rel="stylesheet" href="assets/css/app.css?v=1.0.0">
+</head>
+<body>
+  <header class="brandbar"><div class="wrap">
+    <div class="logo"><img src="assets/img/logo.png" alt="Logistics Warehouse"></div>
+    <div>
+      <div class="brand-name">Logistics Warehouse</div>
+      <div class="brand-sub">Load Photos · <b>ArcBest</b></div>
+    </div>
+    <div class="brand-right" id="brandRight"></div>
+  </div></header>
+
+  <nav class="nav"><div class="wrap" id="nav"></div></nav>
+
+  <main class="wrap" id="app"><div class="empty"><div class="spin dark"></div></div></main>
+
+  <footer class="footer">
+    <div>Logistics Warehouse, Inc. · 8501 State Hwy 45, Fort Smith, AR 72916 · Dock 479-651-0823</div>
+    <div class="foot-links"><span class="hint">Photos are kept for 13 months.</span></div>
+  </footer>
+
+  <div class="toast-host" id="toasts"></div>
+  <div id="modalHost"></div>
+  <div id="lightbox" class="lb" hidden></div>
+
+  <!-- Usage tracking (LWH app usage dashboard, hub.logisticswarehouse.net/usage). -->
+  <script>
+  (function () {
+    var APP = 'Load Photos';
+    var URL_ = 'https://tjivcqxnkftujceumdtx.supabase.co/rest/v1/rpc/log_app_usage';
+    var KEY = 'sb_publishable_PYlWSW6-Gi-QZl91IXUq0Q_W5mO3sDT';
+    function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    var dev = get('lwhUsageDev');
+    if (!dev) { dev = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2)); set('lwhUsageDev', dev); }
+    var standalone = !!((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone);
+    function who() { try { return typeof window.lwhUsageUser === 'function' ? (window.lwhUsageUser() || null) : null; } catch (e) { return null; } }
+    function track(event) {
+      fetch(URL_, { method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_app: APP, p_event: event || 'open', p_device: dev, p_path: location.pathname, p_standalone: standalone, p_at: new Date().toISOString(), p_user: who() }) }).catch(function () {});
+    }
+    window.lwhTrack = track;
+    window.addEventListener('load', function () { track('open'); });
+  })();
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="assets/js/app.js?v=1.0.0" defer></script>
+</body>
+</html>
