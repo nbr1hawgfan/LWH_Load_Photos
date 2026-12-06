@@ -1,7 +1,7 @@
 # LWH Load Photos
 
 Read-only photo viewer for **ArcBest / CFMOTO** — search and download the dock photos (seal, trailer open, product, damage, paperwork) taken in the **Dock Appointments** app.
-Static PWA on GitHub Pages → `photos.logisticswarehouse.net` · data in Supabase (LWH Companion project).
+Static PWA on GitHub Pages → `arc.photos.logisticswarehouse.net` · data in Supabase (LWH Companion project).
 
 ## How it fits together
 
@@ -28,6 +28,9 @@ Customers never see driver phone numbers, carrier contact info or team notes.
 Full photos stay in Supabase **13 months** (`appt_settings.photo_archive_days` = 395), then the dock app's Drive archive moves them to Google Drive (kept 36 months). Archived photos show as "Archived — ask LWH".
 
 ## One-time setup
-1. GitHub repo **Settings → Pages**: deploy from `main` / root. Custom domain `photos.logisticswarehouse.net` (CNAME file is in the repo).
-2. DNS for logisticswarehouse.net: `CNAME photos → nbr1hawgfan.github.io`.
+1. GitHub repo **Settings → Pages**: deploy from `main` / root. Custom domain `arc.photos.logisticswarehouse.net` (CNAME file is in the repo).
+2. DNS for logisticswarehouse.net: `CNAME arc.photos → nbr1hawgfan.github.io`.
 3. Sign in on the **LWH team** tab → **Customer logins** → add each ArcBest / CFMOTO person → send them the message it gives you.
+
+## Another customer later
+Naming pattern: `<customer>.photos.logisticswarehouse.net`. For a second customer, copy this repo, change the CNAME/branding, and give that customer's loads their own tag so each customer only ever sees their own photos (the ArcBest site would then filter to ArcBest loads). Add the new site's address to `ALLOWED` in the Edge Function.

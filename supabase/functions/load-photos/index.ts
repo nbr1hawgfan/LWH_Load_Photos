@@ -18,7 +18,7 @@
 ===========================================================*/
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
-const ALLOWED = ["https://photos.logisticswarehouse.net", "https://nbr1hawgfan.github.io", "http://localhost:8766", "http://localhost:8080"];
+const ALLOWED = ["https://arc.photos.logisticswarehouse.net", "https://nbr1hawgfan.github.io", "http://localhost:8766", "http://localhost:8080"];
 const BUCKET = "dock-photos";
 const TTL = 60 * 60 * 2;
 
